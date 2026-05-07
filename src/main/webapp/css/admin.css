@@ -1,0 +1,620 @@
+/* =========================================================
+   ShopEase Shoes - Premium Admin UI
+   File: src/main/webapp/css/admin.css
+   ========================================================= */
+
+:root {
+    --admin-bg: #f4f7fb;
+    --admin-dark: #080808;
+    --admin-panel: #ffffff;
+    --admin-text: #111827;
+    --admin-soft: #64748b;
+    --admin-red: #ff3d3d;
+    --admin-blue: #2563eb;
+    --admin-orange: #f97316;
+    --admin-border: #e5e7eb;
+    --admin-shadow: 0 16px 38px rgba(15, 23, 42, 0.12);
+    --admin-radius: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--admin-text);
+    background:
+        radial-gradient(circle at top left, rgba(37,99,235,0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(255,61,61,0.12), transparent 28%),
+        linear-gradient(180deg, #f8fafc, #eef2f7);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 24px 48px;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 0%, rgba(255,61,61,0.22), transparent 28%),
+        linear-gradient(135deg, #070707, #1b1b1b);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.22);
+}
+
+.admin-header h1 {
+    margin-bottom: 16px;
+    font-size: 30px;
+    font-weight: 1000;
+    letter-spacing: -0.04em;
+}
+
+.admin-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.admin-header nav a {
+    padding: 10px 15px;
+    border-radius: 999px;
+    color: rgba(255,255,255,0.82);
+    background: rgba(255,255,255,0.07);
+    font-size: 14px;
+    font-weight: 800;
+    transition: 0.28s ease;
+}
+
+.admin-header nav a:hover {
+    color: white;
+    background: linear-gradient(135deg, var(--admin-red), var(--admin-orange));
+    transform: translateY(-3px);
+}
+
+.admin-container {
+    width: min(1200px, calc(100% - 44px));
+    margin: 0 auto;
+    padding: 38px 0 60px;
+    animation: adminFade 0.5s ease both;
+}
+
+@keyframes adminFade {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+    font-weight: 1000;
+    letter-spacing: -0.05em;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 5px;
+    margin-top: 10px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--admin-red), var(--admin-orange), var(--admin-blue));
+}
+
+p {
+    margin: 14px 0;
+    padding: 18px;
+    border-radius: var(--admin-radius);
+    background: white;
+    border: 1px solid var(--admin-border);
+    box-shadow: 0 10px 26px rgba(15,23,42,0.07);
+    font-weight: 850;
+}
+
+.btn,
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(135deg, #111, #333);
+    font-weight: 850;
+    cursor: pointer;
+    transition: 0.28s ease;
+    box-shadow: 0 10px 24px rgba(17,17,17,0.16);
+}
+
+.btn:hover,
+button:hover {
+    background: linear-gradient(135deg, var(--admin-red), var(--admin-orange));
+    transform: translateY(-3px);
+}
+
+table {
+    width: 100%;
+    margin-top: 22px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: var(--admin-radius);
+    background: white;
+    box-shadow: var(--admin-shadow);
+}
+
+th {
+    padding: 16px;
+    color: white;
+    text-align: left;
+    background: linear-gradient(135deg, #111, #333);
+    font-size: 14px;
+}
+
+td {
+    padding: 15px 16px;
+    color: #334155;
+    border-bottom: 1px solid #eef2f7;
+}
+
+tr {
+    transition: 0.22s ease;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+td a {
+    color: var(--admin-blue);
+    font-weight: 900;
+}
+
+td a:hover {
+    color: var(--admin-red);
+}
+
+form {
+    width: min(700px, 100%);
+    padding: 28px;
+    border-radius: 24px;
+    background: white;
+    border: 1px solid var(--admin-border);
+    box-shadow: var(--admin-shadow);
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #d8dee9;
+    border-radius: 13px;
+    outline: none;
+    transition: 0.24s ease;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: rgba(37,99,235,0.7);
+    box-shadow: 0 0 0 5px rgba(37,99,235,0.12);
+}
+
+.admin-footer {
+    padding: 26px;
+    color: rgba(255,255,255,0.72);
+    text-align: center;
+    background: linear-gradient(135deg, #050505, #151515);
+}
+
+@media (max-width: 760px) {
+    .admin-header {
+        padding: 22px;
+    }
+
+    .admin-container {
+        width: min(100% - 28px, 1200px);
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+/* ================= PREMIUM DASHBOARD STATS ================= */
+
+.dashboard-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.dashboard-head h2 {
+    margin-bottom: 8px;
+}
+
+.dashboard-head p {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    color: #64748b;
+}
+
+.admin-action-btn {
+    padding: 13px 20px;
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(135deg, #111, #ff3d3d);
+    font-weight: 900;
+    box-shadow: 0 15px 35px rgba(255, 61, 61, 0.22);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    border-radius: 24px;
+    color: #0f172a;
+    background: white;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: -45px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 61, 61, 0.12);
+}
+
+.stat-card span {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.stat-card h3 {
+    margin: 12px 0 6px;
+    font-size: 31px;
+    font-weight: 1000;
+}
+
+.stat-card p {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.revenue-card {
+    color: white;
+    background:
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.22), transparent 30%),
+        linear-gradient(135deg, #111, #ff3d3d);
+}
+
+.revenue-card span,
+.revenue-card p {
+    color: rgba(255,255,255,.78);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.admin-panel {
+    padding: 26px;
+    border-radius: 24px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.10);
+}
+
+.admin-panel h3 {
+    margin-bottom: 18px;
+    font-size: 23px;
+    font-weight: 1000;
+}
+
+.mini-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.mini-stats div {
+    padding: 18px;
+    border-radius: 18px;
+    background: #f8fafc;
+}
+
+.mini-stats strong {
+    display: block;
+    font-size: 28px;
+}
+
+.mini-stats span {
+    color: #64748b;
+    font-weight: 800;
+}
+
+.fake-chart {
+    height: 210px;
+    margin-top: 25px;
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #f8fafc, #eef2f7);
+}
+
+.fake-chart div {
+    flex: 1;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(180deg, #ff3d3d, #ff7a18);
+    box-shadow: 0 10px 22px rgba(255, 61, 61, 0.22);
+}
+
+.quick-actions {
+    display: grid;
+    gap: 14px;
+}
+
+.quick-actions a {
+    padding: 15px 18px;
+    border-radius: 16px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 900;
+    transition: .25s ease;
+}
+
+.quick-actions a:hover {
+    color: white;
+    background: linear-gradient(135deg, #111, #ff3d3d);
+    transform: translateX(5px);
+}
+
+.panel-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.panel-title-row a {
+    color: #ff3d3d;
+    font-weight: 900;
+}
+
+.admin-dashboard-table small {
+    color: #64748b;
+}
+
+.status-pill {
+    display: inline-flex;
+    padding: 7px 12px;
+    border-radius: 999px;
+    color: white;
+    background: #64748b;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: capitalize;
+}
+
+.status-pill.pending {
+    background: #f59e0b;
+}
+
+.status-pill.confirmed,
+.status-pill.packed {
+    background: #2563eb;
+}
+
+.status-pill.shipped {
+    background: #7c3aed;
+}
+
+.status-pill.delivered {
+    background: #16a34a;
+}
+
+.status-pill.cancelled {
+    background: #dc2626;
+}
+
+@media (max-width: 1000px) {
+    .admin-stats,
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .admin-stats,
+    .dashboard-grid,
+    .mini-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+.admin-product-img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 14px;
+    background: #f8fafc;
+    padding: 8px;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+/* HEADER FIX */
+.admin-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(135deg, #0f172a, #7f1d1d);
+    color: white;
+}
+
+/* PUSH RIGHT SIDE */
+.admin-actions {
+    margin-left: auto; /* 🔥 pushes logout to right */
+}
+
+/* LOGOUT BUTTON (MATCH DASHBOARD STYLE) */
+.logout-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff512f, #ff2d2d);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+/* HOVER EFFECT */
+.logout-btn:hover {
+    background: linear-gradient(135deg, #ff6a3d, #ff3b3b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 50, 50, 0.4);
+}
+.admin-header {
+    display: flex;
+    align-items: center;
+    padding: 20px 40px;
+    background: linear-gradient(135deg, #0f172a, #7f1d1d);
+    color: white;
+}
+
+/* TITLE */
+.admin-title {
+    flex: 1;
+}
+
+/* NAV CENTER */
+.admin-nav {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex: 2;
+}
+
+/* LOGOUT RIGHT */
+.admin-actions {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end; /* 🔥 THIS FIXES POSITION */
+}
+
+/* NAV BUTTONS */
+.admin-nav a {
+    padding: 10px 18px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.admin-nav a:hover {
+    background: linear-gradient(135deg, #ff4d4d, #ff6a00);
+}
+
+/* LOGOUT BUTTON (MATCH DASHBOARD STYLE) */
+.logout-btn {
+    padding: 10px 20px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ff512f, #ff2d2d);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: linear-gradient(135deg, #ff6a3d, #ff3b3b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 50, 50, 0.4);
+}
+.admin-footer {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #ff7a18;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+.admin-footer {
+    text-align: center !important;
+    padding: 25px !important;
+    background: linear-gradient(135deg, #050505, #151515) !important;
+}
+
+.admin-footer p {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: #ff7a18 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+}
